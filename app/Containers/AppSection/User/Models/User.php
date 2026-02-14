@@ -14,8 +14,13 @@ final class User extends ParentUserModel
         'name',
         'email',
         'password',
+        'account_type',
         'gender',
         'birth',
+        'signup_ip',
+        'signup_ip_country',
+        'status',
+        'kyc_status',
     ];
 
     protected $hidden = [

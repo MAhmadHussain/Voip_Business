@@ -24,9 +24,9 @@ class UserTransformer extends ParentTransformer
             'id' => $user->getHashedKey(),
             'name' => $user->name,
             'email' => $user->email,
-            'email_verified_at' => $user->email_verified_at,
-            'gender' => $user->gender,
-            'birth' => $user->birth,
+            'account_type' => $user->account_type ?? null,
+            'status' => $user->status ?? null,
+            'kyc_status' => $user->kyc_status ?? null
         ];
     }
 
