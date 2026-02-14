@@ -24,6 +24,9 @@ final class CreateUserTask extends ParentTask
             ],
         ))->validate();
 
-        return $this->repository->create($data);
+        $user = $this->repository->create($data);
+        $user->refresh(); // Load DB defaults (e.g. status, kyc_status) into the model
+
+        return $user;
     }
 }
