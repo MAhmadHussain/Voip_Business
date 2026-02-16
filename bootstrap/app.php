@@ -3,6 +3,7 @@
 use Apiato\Foundation\Apiato;
 use Apiato\Http\Middleware\ProcessETag;
 use Apiato\Http\Middleware\ValidateJsonContent;
+use App\Containers\AppSection\Authentication\UI\API\Controllers\ApiEmailVerification\VerifyController as ApiEmailVerifyController;
 use App\Containers\AppSection\Authentication\UI\API\Controllers\ApiLoginController;
 use App\Containers\AppSection\Authentication\UI\API\Controllers\ApiRegisterController;
 use App\Containers\AppSection\Authentication\UI\API\Controllers\RevokeTokenController;
@@ -39,6 +40,9 @@ return Application::configure(basePath: $basePath)
                 ->middleware(['api', 'auth:api'])
                 ->post('logout', RevokeTokenController::class)
                 ->name('api.logout');
+            Route::get('api/email/verify/{id}/{hash}', ApiEmailVerifyController::class)
+                ->middleware(['api', 'signed'])
+                ->name('api.verification.verify');
         },
     )
     ->withMiddleware(function (Middleware $middleware) {
