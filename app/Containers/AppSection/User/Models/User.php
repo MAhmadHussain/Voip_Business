@@ -7,6 +7,7 @@ use App\Containers\AppSection\User\Data\Collections\UserCollection;
 use App\Containers\AppSection\User\Enums\Gender;
 use App\Ship\Parents\Models\UserModel as ParentUserModel;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 final class User extends ParentUserModel
 {
@@ -38,6 +39,16 @@ final class User extends ParentUserModel
     public function newCollection(array $models = []): UserCollection
     {
         return new UserCollection($models);
+    }
+
+    public function individualProfile(): HasOne
+    {
+        return $this->hasOne(IndividualProfile::class);
+    }
+
+    public function companyProfile(): HasOne
+    {
+        return $this->hasOne(CompanyProfile::class);
     }
 
     /**

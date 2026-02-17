@@ -12,6 +12,7 @@ final class VerifyAction extends ParentAction
     {
         if (!$user->hasVerifiedEmail()) {
             $user->markEmailAsVerified();
+            $user->update(['status' => 'onboarding_incomplete']);
 
             event(new Verified($user));
         }
