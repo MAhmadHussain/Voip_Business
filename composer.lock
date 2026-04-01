@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ef8ae33a76c57dc57a20ec9e9d29c562",
+    "content-hash": "1847884b0a0d17d6dfdd73f7557e1f7d",
     "packages": [
         {
             "name": "apiato/container-installer",
@@ -16429,6 +16429,6 @@
     "platform": {
         "php": "^8.2"
     },
-    "platform-dev": [],
-    "plugin-api-version": "2.6.0"
+    "platform-dev": {},
+    "plugin-api-version": "2.9.0"
 }
